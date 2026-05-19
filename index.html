@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>jacob_wu｜半导体封装 / CAD 绘图作品集</title>
+<style>
+:root{
+  --bg:#06101e;--bg2:#0a1830;
+  --panel:rgba(11,22,41,.78);--panel2:rgba(17,30,56,.92);
+  --line:rgba(142,173,230,.18);--line-strong:rgba(142,173,230,.32);
+  --text:#eef4ff;--muted:#a8bcdf;--muted-2:#8497bb;
+  --accent:#7cb7ff;--accent-2:#75e4d9;--accent-3:#a999ff;
+  --grad-hero:linear-gradient(120deg,#dceaff 0%,#9ce8db 50%,#bccbff 100%);
+  --grad-accent:linear-gradient(135deg,#7cb7ff,#75e4d9);
+  --grad-warm:linear-gradient(135deg,#ffd17a,#ff9ab7);
+  --shadow:0 16px 42px rgba(0,0,0,.32);
+  --shadow-strong:0 24px 60px rgba(0,0,0,.5);
+  --shadow-glow:0 0 0 1px rgba(124,183,255,.2),0 22px 50px rgba(80,137,219,.22);
+}
+*{box-sizing:border-box}
+*::selection{background:rgba(124,183,255,.35);color:#fff}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","PingFang SC","Microsoft YaHei UI","Segoe UI",sans-serif;
+  color:var(--text);
+  font-feature-settings:"ss01","cv11";
+  -webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(1200px 600px at 92% -10%, rgba(119,182,255,.18), transparent 60%),
+    radial-gradient(900px 480px at -5% 12%, rgba(98,217,210,.13), transparent 55%),
+    radial-gradient(700px 420px at 50% 110%, rgba(155,140,255,.10), transparent 60%),
+    linear-gradient(180deg,#06101e 0%,#091627 38%,#0a1933 100%);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;
+  background-image:url('data:image/svg+xml;utf8,%3Csvg xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 width%3D%22260%22 height%3D%22260%22 viewBox%3D%220 0 260 260%22%3E%3Cdefs%3E%3ClinearGradient id%3D%22g%22 x1%3D%220%22 y1%3D%220%22 x2%3D%221%22 y2%3D%221%22%3E%3Cstop offset%3D%220%25%22 stop-color%3D%22%2387b6ff%22 stop-opacity%3D%220.22%22%2F%3E%3Cstop offset%3D%22100%25%22 stop-color%3D%22%236de0d7%22 stop-opacity%3D%220.12%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg stroke%3D%22url(%23g)%22 stroke-width%3D%221.3%22 fill%3D%22none%22 opacity%3D%220.75%22%3E%3Crect x%3D%2294%22 y%3D%2294%22 width%3D%2272%22 height%3D%2272%22 rx%3D%228%22%2F%3E%3Crect x%3D%22108%22 y%3D%22108%22 width%3D%2244%22 height%3D%2244%22 rx%3D%224%22%2F%3E%3Cpath d%3D%22M22 60H82L94 94%22%2F%3E%3Cpath d%3D%22M22 100H76L94 112%22%2F%3E%3Cpath d%3D%22M22 140H76L94 148%22%2F%3E%3Cpath d%3D%22M22 180H82L94 166%22%2F%3E%3Cpath d%3D%22M238 60H178L166 94%22%2F%3E%3Cpath d%3D%22M238 100H184L166 112%22%2F%3E%3Cpath d%3D%22M238 140H184L166 148%22%2F%3E%3Cpath d%3D%22M238 180H178L166 166%22%2F%3E%3Cpath d%3D%22M60 22V82L94 94%22%2F%3E%3Cpath d%3D%22M100 22V76L112 94%22%2F%3E%3Cpath d%3D%22M140 22V76L148 94%22%2F%3E%3Cpath d%3D%22M180 22V82L166 94%22%2F%3E%3Cpath d%3D%22M60 238V178L94 166%22%2F%3E%3Cpath d%3D%22M100 238V184L112 166%22%2F%3E%3Cpath d%3D%22M140 238V184L148 166%22%2F%3E%3Cpath d%3D%22M180 238V178L166 166%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E');
+  background-size:300px 300px;opacity:.16;pointer-events:none;
+  filter:drop-shadow(0 0 8px rgba(122,183,255,.04));
+  mask-image:radial-gradient(1200px 800px at 50% 30%, #000 50%, transparent 95%);
+  -webkit-mask-image:radial-gradient(1200px 800px at 50% 30%, #000 50%, transparent 95%);
+}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(600px 300px at 85% 8%, rgba(124,183,255,.10), transparent 70%),
+    radial-gradient(500px 250px at 8% 92%, rgba(117,228,217,.08), transparent 70%);
+  animation:bgPulse 14s ease-in-out infinite alternate;
+}
+@keyframes bgPulse{from{opacity:.85}to{opacity:1.15}}
+.wrap{max-width:1240px;margin:0 auto;padding:34px 20px 72px;position:relative;z-index:1}
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,rgba(9,21,40,.94),rgba(14,29,56,.90));
+  border:1px solid var(--line);border-radius:28px;
+  box-shadow:var(--shadow-strong);padding:38px 40px 32px;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(800px 320px at 70% -20%, rgba(124,183,255,.18), transparent 60%),
+    radial-gradient(600px 280px at -10% 110%, rgba(117,228,217,.12), transparent 60%);
+}
+.hero::after{
+  content:"";position:absolute;right:-60px;top:-30px;width:52%;height:120%;
+  background:
+    linear-gradient(90deg,rgba(7,17,31,0) 0%,rgba(7,17,31,.14) 18%,rgba(7,17,31,.4) 36%,rgba(7,17,31,.65) 100%),
+    repeating-linear-gradient(45deg,rgba(124,183,255,.05) 0,rgba(124,183,255,.05) 1px,transparent 1px,transparent 14px);
+  opacity:.55;pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(280px,.82fr);gap:22px;align-items:center;position:relative;z-index:1}
+.pill{
+  display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;
+  background:linear-gradient(135deg,rgba(124,183,255,.18),rgba(117,228,217,.12));
+  border:1px solid rgba(124,183,255,.32);
+  color:#dbebff;font-size:12px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;
+}
+.pill::before{
+  content:"";width:7px;height:7px;border-radius:50%;
+  background:var(--accent-2);
+  box-shadow:0 0 12px var(--accent-2),0 0 4px var(--accent-2);
+  animation:pulse 2.4s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(1.35)}}
+h1{
+  margin:16px 0 12px;font-size:clamp(34px,5.2vw,54px);line-height:1.08;
+  font-weight:800;letter-spacing:-.8px;
+  background:var(--grad-hero);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  display:inline-block;
+  text-shadow:0 4px 22px rgba(124,183,255,.18);
+}
+.hero-sub{
+  max-width:760px;color:#c1cee8;font-size:clamp(15px,1.45vw,17px);
+  line-height:1.85;margin:0;font-weight:400;
+}
+.contact{display:flex;flex-wrap:wrap;gap:10px 12px;margin-top:20px}
+.contact span{
+  padding:9px 14px;border-radius:999px;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.03);
+  color:#dde7fa;font-size:13.5px;font-weight:500;letter-spacing:.2px;
+  transition:all .25s ease;
+  backdrop-filter:blur(4px);
+}
+.contact span:hover{
+  border-color:rgba(124,183,255,.45);
+  background:rgba(124,183,255,.10);
+  color:#fff;transform:translateY(-1px);
+}
+.hero-panel{
+  background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015));
+  border:1px solid var(--line);border-radius:22px;padding:20px 22px;
+  box-shadow:0 12px 32px rgba(0,0,0,.22);backdrop-filter:blur(8px);
+}
+.hero-panel h3{
+  margin:0 0 12px;font-size:16px;font-weight:600;color:#dbe7ff;
+  display:flex;align-items:center;gap:10px;
+}
+.hero-panel h3::before{
+  content:"";width:4px;height:16px;border-radius:2px;background:var(--grad-accent);
+  box-shadow:0 0 12px rgba(124,183,255,.5);
+}
+.hero-panel p{margin:0;color:var(--muted);font-size:14px;line-height:1.85}
+.hero-chip{
+  margin-top:16px;display:grid;place-items:center;height:190px;border-radius:18px;
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,rgba(13,28,54,.7),rgba(8,18,36,.85));
+  border:1px solid var(--line);
+}
+.hero-chip::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(124,183,255,.25), transparent 55%),
+    radial-gradient(circle at 70% 75%, rgba(117,228,217,.20), transparent 55%);
+}
+.hero-chip::after{
+  content:"";position:absolute;inset:14px;border-radius:14px;
+  border:1px dashed rgba(124,183,255,.28);
+}
+.hero-chip span{
+  position:relative;z-index:1;padding:9px 16px;border-radius:999px;
+  background:rgba(8,17,31,.72);border:1px solid rgba(124,183,255,.28);
+  font-size:13.5px;color:#e6f0ff;font-weight:500;letter-spacing:.4px;
+  backdrop-filter:blur(4px);
+}
+.section{
+  margin-top:32px;padding:32px;border-radius:26px;
+  background:linear-gradient(180deg,rgba(255,255,255,.028),rgba(255,255,255,.012));
+  border:1px solid var(--line);box-shadow:var(--shadow);
+  backdrop-filter:blur(6px);
+}
+.section h2{
+  margin:0 0 8px;font-size:clamp(22px,2.5vw,30px);font-weight:700;letter-spacing:.2px;
+  display:flex;align-items:center;gap:14px;
+}
+.section h2::before{
+  content:"";display:inline-block;width:5px;height:26px;border-radius:3px;
+  background:var(--grad-accent);
+  box-shadow:0 0 16px rgba(124,183,255,.5);
+}
+.section-note{margin:0 0 22px 19px;color:var(--muted-2);font-size:13.5px;letter-spacing:.2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
+.card{
+  position:relative;
+  background:linear-gradient(180deg,rgba(14,26,48,.86),rgba(13,23,43,.72));
+  border:1px solid rgba(146,178,236,.16);border-radius:22px;overflow:hidden;
+  box-shadow:var(--shadow);
+  transition:transform .4s cubic-bezier(.2,.7,.2,1),border-color .35s,box-shadow .35s;
+}
+.card::before{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:22px;
+  background:linear-gradient(180deg,rgba(124,183,255,.0),rgba(124,183,255,.06));
+  opacity:0;transition:opacity .35s;
+}
+.card:hover{
+  transform:translateY(-6px);
+  border-color:rgba(124,183,255,.42);
+  box-shadow:var(--shadow-glow);
+}
+.card:hover::before{opacity:1}
+.thumb-wrap{
+  padding:14px;
+  background:linear-gradient(180deg,rgba(6,12,22,.72),rgba(7,14,24,.92));
+  border-bottom:1px solid rgba(146,178,236,.12);
+  overflow:hidden;
+}
+.thumb{
+  width:100%;height:245px;display:block;object-fit:cover;
+  background:#08111d;border-radius:14px;
+  transition:transform .6s cubic-bezier(.2,.7,.2,1);
+}
+.card:hover .thumb{transform:scale(1.04)}
+.card-body{padding:20px 20px 22px}
+.card h3{
+  margin:0 0 10px;font-size:19.5px;line-height:1.4;
+  font-weight:600;letter-spacing:.1px;color:#f1f6ff;
+}
+.card p{
+  margin:0 0 14px;color:#a5b6d7;font-size:13.5px;line-height:1.78;min-height:76px;
+}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+.tag{
+  font-size:11.5px;padding:5px 11px;border-radius:999px;
+  border:1px solid rgba(144,177,232,.22);
+  background:rgba(120,170,230,.06);color:#cfdcf2;
+  font-weight:500;letter-spacing:.4px;
+  transition:all .25s;
+}
+.card:hover .tag{border-color:rgba(124,183,255,.32);background:rgba(124,183,255,.10);color:#e6f0ff}
+.btn{
+  appearance:none;border:none;cursor:pointer;text-decoration:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:11px 22px;border-radius:13px;font-size:13.5px;font-weight:600;letter-spacing:.4px;
+  background:linear-gradient(135deg,var(--accent),#a7d3ff);
+  color:#06121f;
+  box-shadow:0 10px 26px rgba(80,137,219,.28),inset 0 1px 0 rgba(255,255,255,.5);
+  transition:all .3s cubic-bezier(.2,.7,.2,1);
+  position:relative;overflow:hidden;
+}
+.btn::after{
+  content:"";position:absolute;inset:0;border-radius:13px;
+  background:linear-gradient(135deg,#a7d3ff,#95efe6);opacity:0;transition:opacity .3s;
+}
+.btn span,.btn>*{position:relative;z-index:1}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(80,137,219,.4)}
+.btn:hover::after{opacity:1}
+.btn:active{transform:translateY(0)}
+.footer{
+  margin-top:24px;text-align:center;color:#7d92ba;font-size:13px;letter-spacing:.4px;
+  padding:18px 0;border-top:1px dashed var(--line);
+}
+.modal{
+  position:fixed;inset:0;display:none;z-index:30;
+  align-items:center;justify-content:center;padding:20px;
+}
+.modal.show{display:flex;animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.backdrop{position:absolute;inset:0;background:rgba(3,8,16,.78);backdrop-filter:blur(8px)}
+.dialog{
+  position:relative;width:min(1180px,100%);max-height:90vh;overflow:hidden;border-radius:24px;
+  background:linear-gradient(180deg,rgba(11,23,44,.96),rgba(8,18,36,.94));
+  border:1px solid rgba(149,183,239,.22);
+  box-shadow:0 30px 70px rgba(0,0,0,.6);
+  backdrop-filter:blur(14px);
+  animation:popIn .35s cubic-bezier(.2,.7,.2,1);
+}
+@keyframes popIn{from{transform:scale(.96);opacity:0}to{transform:scale(1);opacity:1}}
+.dialog-head{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:18px 22px;border-bottom:1px solid rgba(149,183,239,.14);
+  background:linear-gradient(180deg,rgba(124,183,255,.05),transparent);
+}
+.dialog-head h3{
+  margin:0;font-size:20px;font-weight:600;color:#f1f6ff;letter-spacing:.2px;
+  display:flex;align-items:center;gap:12px;
+}
+.dialog-head h3::before{
+  content:"";width:4px;height:20px;border-radius:2px;background:var(--grad-accent);
+  box-shadow:0 0 12px rgba(124,183,255,.5);
+}
+.close{
+  appearance:none;border:1px solid rgba(149,183,239,.2);
+  background:rgba(255,255,255,.04);color:#fff;
+  width:42px;height:42px;border-radius:12px;font-size:22px;
+  cursor:pointer;transition:all .25s;
+}
+.close:hover{background:rgba(255,90,90,.18);border-color:rgba(255,90,90,.42);transform:rotate(90deg)}
+.dialog-body{padding:22px;overflow:auto;max-height:calc(90vh - 82px)}
+.viewer{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:18px}
+.stage{
+  border:1px solid rgba(149,183,239,.16);border-radius:18px;
+  background:linear-gradient(180deg,#06101e,#08131f);
+  padding:16px;min-height:440px;display:grid;place-items:center;
+}
+.stage img{
+  max-width:100%;max-height:70vh;border-radius:12px;
+  box-shadow:0 14px 30px rgba(0,0,0,.45);
+}
+.side{display:flex;flex-direction:column;gap:10px;max-height:70vh;overflow-y:auto;padding-right:4px}
+.thumbbtn{
+  display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;
+  border:1px solid rgba(149,183,239,.12);background:rgba(255,255,255,.025);
+  color:#eaf2ff;cursor:pointer;text-align:left;transition:all .25s;
+}
+.thumbbtn:hover{border-color:rgba(124,183,255,.32);background:rgba(124,183,255,.06)}
+.thumbbtn.active{
+  background:linear-gradient(135deg,rgba(124,183,255,.18),rgba(117,228,217,.10));
+  border-color:rgba(124,183,255,.4);
+  box-shadow:inset 0 0 0 1px rgba(124,183,255,.2);
+}
+.thumbbtn img{width:64px;height:52px;object-fit:cover;border-radius:8px;background:#08111d}
+.thumbbtn span{font-size:13px;line-height:1.4;color:#dce7ff;font-weight:500}
+.thumb-text{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  height:100%;min-height:245px;border-radius:14px;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(124,183,255,.22), transparent 55%),
+    radial-gradient(circle at 70% 75%, rgba(117,228,217,.16), transparent 55%),
+    linear-gradient(135deg,rgba(13,28,54,.95),rgba(17,30,56,.78));
+  border:1px solid rgba(142,173,230,.22);
+  position:relative;overflow:hidden;
+}
+.thumb-text::before{
+  content:"";position:absolute;inset:20px;border-radius:10px;
+  border:1px dashed rgba(124,183,255,.3);
+}
+.thumb-text-title{
+  font-size:34px;font-weight:800;letter-spacing:3px;
+  background:var(--grad-hero);-webkit-background-clip:text;background-clip:text;color:transparent;
+  position:relative;z-index:1;
+}
+.thumb-text-sub{font-size:12.5px;color:var(--muted);letter-spacing:1.5px;font-weight:500;position:relative;z-index:1}
+.stage.stage-text{align-items:flex-start;justify-content:flex-start;padding:0;background:transparent;border:none}
+.text-stage{
+  white-space:pre-wrap;word-break:break-word;
+  font-family:"JetBrains Mono","Consolas","Microsoft YaHei UI",monospace;
+  font-size:13px;line-height:1.78;color:#dfe6f5;
+  padding:24px 28px;width:100%;max-height:72vh;overflow-y:auto;
+  background:linear-gradient(180deg,rgba(7,17,31,.72),rgba(7,17,31,.55));
+  border:1px solid var(--line);border-radius:14px;margin:0;box-sizing:border-box;
+}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-track{background:rgba(7,17,31,.4)}
+::-webkit-scrollbar-thumb{background:rgba(124,183,255,.22);border-radius:5px;border:2px solid rgba(7,17,31,.4)}
+::-webkit-scrollbar-thumb:hover{background:rgba(124,183,255,.4)}
+@media (max-width:940px){
+  .hero{padding:30px 26px 26px}
+  .hero-grid{grid-template-columns:1fr;gap:18px}
+  .hero-panel{justify-self:stretch;width:100%}
+  .viewer{grid-template-columns:1fr}
+  .side{flex-direction:row;flex-wrap:wrap;max-height:none;overflow:visible}
+  .side .thumbbtn{flex:1 1 calc(50% - 10px);min-width:140px}
+  .stage{min-height:320px}
+  .section{padding:24px;border-radius:22px}
+  .section h2{font-size:24px}
+}
+@media (max-width:640px){
+  .wrap{padding:20px 14px 48px}
+  .hero{padding:24px 18px 22px;border-radius:22px}
+  h1{font-size:clamp(28px,8vw,38px)}
+  .hero-sub{font-size:14.5px;line-height:1.78}
+  .contact{gap:7px 9px;margin-top:16px}
+  .contact span{font-size:12.5px;padding:7px 11px}
+  .hero-panel{padding:16px 18px;border-radius:18px}
+  .hero-chip{height:160px}
+  .section{padding:20px;border-radius:20px;margin-top:24px}
+  .section h2{font-size:22px}
+  .section h2::before{height:22px}
+  .section-note{margin-left:17px;font-size:13px}
+  .grid{gap:16px}
+  .thumb{height:210px}
+  .card{border-radius:20px}
+  .card-body{padding:16px 16px 18px}
+  .card h3{font-size:18px}
+  .card p{font-size:13px;line-height:1.75;min-height:auto}
+  .btn{padding:10px 18px;font-size:13px}
+  .dialog{border-radius:20px}
+  .dialog-head{padding:14px 16px}
+  .dialog-head h3{font-size:17px}
+  .dialog-body{padding:14px;max-height:calc(90vh - 70px)}
+  .stage{min-height:240px;padding:10px}
+  .side .thumbbtn{flex:1 1 100%}
+  .text-stage{font-size:12px;padding:16px 18px;line-height:1.7}
+  .thumb-text-title{font-size:28px}
+}
+
+.hero-sub em{font-style:normal;color:#dbe7ff;font-weight:500;border-bottom:1px dashed rgba(124,183,255,.35);padding-bottom:1px}
+.hero-sub strong{font-weight:600;color:transparent;background:linear-gradient(135deg,#9ce8db,#7cb7ff);-webkit-background-clip:text;background-clip:text;letter-spacing:.2px}
+.hero-panel p em{font-style:normal;color:#dbe7ff;font-weight:500;border-bottom:1px dashed rgba(124,183,255,.32);padding-bottom:1px}
+.hero-panel p strong{font-weight:600;color:transparent;background:linear-gradient(135deg,#9ce8db,#7cb7ff);-webkit-background-clip:text;background-clip:text;letter-spacing:.2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section class="hero">
+<div class="hero-grid">
+<div>
+<span class="pill">半导体封装 / CAD 绘图作品集</span>
+<h1>jacob_wu</h1>
+<p class="hero-sub">3 年半导体封装设计与产品导入经验，覆盖 BGA、QFN / FCQFN、PDFN、SOT 等多类封装的 <em>Layout 绘制</em>、<em>Lead Frame 图纸</em>、<em>POD 全尺寸图</em>、<em>3D 结构表达</em>与<em>包装结构资料</em>输出；熟练使用 <strong>Cadence Allegro APD</strong> 与 <strong>AutoCAD</strong>，并自主开发 <strong>LISP 自动化插件</strong>，实现 QFN 键合图从 Pad 导入、管脚包装、键合线绘制到 CSV 反向复核的全流程自动化。当前聚焦封装设计、CAD 绘图与版图相关岗位方向，以下为部分代表作品。</p>
+<div class="contact">
+<span>封装设计工程师 / 引线框设计工程师 / 产品 BOM 工程师</span>
+<span>苏州 / 南通 / 上海</span>
+<span>17368374586</span>
+<span>wuyanglong6868@gmail.com</span>
+</div>
+</div>
+<aside class="hero-panel">
+<h3>作品说明</h3>
+<p>按 <strong>5 大方向</strong> 收录 <strong>11 件代表作品</strong>：<em>BGA Layout / 3D 结构</em>、<em>QFN · FCQFN 封装与 Lead Frame</em>、<em>PDFN · QFN POD 全尺寸图</em>、<em>SOT 系列包装与载带图</em>，以及自研 <strong>AutoCAD LISP 插件</strong>。点击任一卡片即可在页面内预览图纸与说明。</p>
+<div class="hero-chip"><span>封装设计 · 图纸输出 · 结构表达</span></div>
+</aside>
+</div>
+</section>
+<section class="section">
+<h2>项目展示</h2>
+<p class="section-note">点击任意项目的“查看作品”可在页面内直接预览内容。</p>
+<div class="grid">
+<article class="card">
+<div class="thumb-wrap"><img alt="BGA 基板 Layout 设计展示" class="thumb" src="assets/img_24e22c2d58eb.png"/></div>
+<div class="card-body">
+<h3>BGA 基板 Layout 设计展示</h3>
+<p>Cadence Allegro Package Designer 中的 BGA 基板布线与球阵列布局展示，</p>
+<div class="tags"><span class="tag">BGA</span><span class="tag">Cadence APD+</span><span class="tag">Layout</span><span class="tag">封装设计</span></div>
+<button class="btn" onclick="openProject(0)">查看作品</button>
+</div>
+</article>
+<article class="card">
+<div class="thumb-wrap"><img alt="FCQFN / QFN 类框架图纸设计" class="thumb" src="assets/img_34a8b0cee21e.png"/></div>
+<div class="card-body">
+<h3>FCQFN / QFN 类框架图纸设计</h3>
+<p>FCQFN 与 QFN 系列引线框架二维图纸展示，包含阵列、单 unit 详图与尺寸链，体现 Lead Frame 绘制规范与排版处理能力。</p>
+<div class="tags"><span class="tag">Lead Frame</span><span class="tag">FCQFN</span><span class="tag">QFN</span><span class="tag">框架图</span></div>
+<button class="btn" onclick="openProject(1)">查看作品</button>
+</div>
+</article>
+<article class="card">
+<div class="thumb-wrap"><img alt="BGA 3D 结构展示" class="thumb" src="assets/img_fb071a8f7650.jpg"/></div>
+<div class="card-body">
+<h3>BGA 3D 结构展示</h3>
+<p>BGA 封装 3D 视图展示，体现封装结构、球阵列分布与空间形态理解，可用于辅助说明设计结果。</p>
+<div class="tags"><span class="tag">3D Viewer</span><span class="tag">封装结构</span><span class="tag">BGA</span></div>
+<button class="btn" onclick="openProject(2)">查看作品</button>
+</div>
+</article>
+<article class="card">
+<div class="thumb-wrap"><img alt="FCQFN / QFN 类封装图纸设计" class="thumb" src="assets/img_5b3ba39c76f9.png"/></div>
+<div class="card-body">
+<h3>FCQFN / QFN 类封装图纸设计</h3>
+<p>封装引脚、焊盘与内部结构图纸展示，体现尺寸标注、焊盘关系和图纸表达处理能力。</p>
+<div class="tags"><span class="tag">FCQFN</span><span class="tag">AutoCAD</span><span class="tag">封装图</span></div>
+<button class="btn" onclick="openProject(3)">查看作品</button>
+</div>
+</article>
+<article class="card">
+<div class="thumb-wrap"><img alt="PDFN 6×5 POD 全尺寸图" class="thumb" src="assets/img_27c312a55995.webp"/></div>
+<div class="card-body">
+<h3>PDFN 6×5 POD 全尺寸图</h3>
+<p>PDFN 封装 POD 全尺寸图与细节放大图，体现结构尺寸表达、半蚀刻区域标注与细节说明能力。</p>
+<div class="tags"><span class="tag">POD</span><span class="tag">PDFN</span><span class="tag">全尺寸图</span></div>
+<button class="btn" onclick="openProject(4)">查看作品</button>
+</div>
+</article>
+<article class="card">
+<div class="thumb-wrap"><img alt="QFN 9×9-88L POD 全尺寸图" class="thumb" src="assets/img_663576b53a29.png"/></div>
+<div class="card-body">
+<h3>QFN 9×9-88L POD 全尺寸图</h3>
+<p>QFN 9×9-88L 封装 POD 全尺寸图，体现引脚阵列、中央 EPAD 及尺寸链标注的整体结构表达能力。</p>
+<div class="tags"><span class="tag">POD</span><span class="tag">QFN</span><span class="tag">全尺寸图</span></div>
+<button class="btn" onclick="openProject(5)">查看作品</button>
+</div>
+</article>
+<article class="card">
+<div class="thumb-wrap"><img alt="SOT-23 内箱 / 外箱包装图" class="thumb" src="assets/img_f445f8ccb4a6.webp"/></div>
+<div class="card-body">
+<h3>SOT-23 内箱 / 外箱包装图</h3>
+<p>SOT-23 中性内箱与外箱包装展开图、三维示意图及尺寸表，展示包装结构设计与资料输出能力。</p>
+<div class="tags"><span class="tag">包装图</span><span class="tag">SOT-23</span><span class="tag">3D 结构</span></div>
+<button class="btn" onclick="openProject(6)">查看作品</button>
+</div>
+</article>
+<article class="card">
+<div class="thumb-wrap"><img alt="SOT-23 卷盘 / 载带图" class="thumb" src="assets/img_a066811bdcff.webp"/></div>
+<div class="card-body">
+<h3>SOT-23 卷盘 / 载带图</h3>
+<p>SOT-23 载带、引导带、尾带及卷盘尺寸图展示，体现包装规范图纸整理与表达能力。</p>
+<div class="tags"><span class="tag">卷盘</span><span class="tag">载带</span><span class="tag">包装规范</span></div>
+<button class="btn" onclick="openProject(7)">查看作品</button>
+</div>
+</article>
+<article class="card">
+<div class="thumb-wrap"><img alt="SOT-523 引线框架图" class="thumb" src="assets/img_02ccb47a83c0.webp"/></div>
+<div class="card-body">
+<h3>SOT-523 引线框架图</h3>
+<p>SOT-523 引线框架二维图纸展示，包含阵列、尺寸链与细节放大说明，体现框架图绘制与图纸规范处理能力。</p>
+<div class="tags"><span class="tag">Lead Frame</span><span class="tag">SOT-523</span><span class="tag">二维图纸</span></div>
+<button class="btn" onclick="openProject(8)">查看作品</button>
+</div>
+</article>
+<article class="card">
+<div class="thumb-wrap"><img alt="SOT-23 3D 结构图" class="thumb" src="assets/img_fab17d8d5f85.png"/></div>
+<div class="card-body">
+<h3>SOT-23 3D 结构图</h3>
+<p>展示器件剖视、俯视与多角度结构图，可体现对封装内部结构、键合线、芯片位置等内容的理解与表达。</p>
+<div class="tags"><span class="tag">3D结构</span><span class="tag">SOT-23</span><span class="tag">剖视图</span></div>
+<button class="btn" onclick="openProject(9)">查看作品</button>
+</div>
+</article>
+<article class="card">
+<div class="thumb-wrap"><div class="thumb thumb-text"><span class="thumb-text-title">QFN 工具</span><span class="thumb-text-sub">AutoCAD · LISP</span></div></div>
+<div class="card-body">
+<h3>QFN 封装设计辅助工具</h3>
+<p>个人开发的 AutoCAD 辅助插件，覆盖 QFN 封装从芯片 pad 导入、引线框管脚包装、键合线绘制到 CSV 反向复核的全流程自动化。</p>
+<div class="tags"><span class="tag">AutoCAD 插件</span><span class="tag">QFN</span><span class="tag">自动化</span></div>
+<button class="btn" onclick="openProject(10)">查看作品</button>
+</div>
+</article>
+
+</div>
+</section>
+<div class="footer">仅展示求职相关作品内容</div>
+</div>
+<div class="modal" id="modal">
+<div class="backdrop" onclick="closeModal()"></div>
+<div class="dialog">
+<div class="dialog-head">
+<h3 id="modalTitle"></h3>
+<button class="close" onclick="closeModal()">×</button>
+</div>
+<div class="dialog-body">
+<div class="viewer">
+<div class="stage"><img alt="" id="stageImg" src=""/></div>
+<div class="side" id="thumbList"></div>
+</div>
+</div>
+</div>
+</div>
+<script>
+const projects = [{"title":"BGA 基板 Layout 设计展示","gallery":[{"label":"主视图","src":"assets/img_24e22c2d58eb.png"},{"label":"L1 Surface","src":"assets/img_58777a7f2292.webp"},{"label":"L2 Signal","src":"assets/img_075444fc6d05.webp"},{"label":"L4 Power","src":"assets/img_cf9568f40739.webp"},{"label":"L5 Ground","src":"assets/img_65479b951215.webp"}]},{"gallery":[{"src":"assets/img_34a8b0cee21e.png","label":"FCQFN 引线框架图 (一)"},{"src":"assets/img_d8ad49ae756a.png","label":"FCQFN 引线框架图 (二)"},{"src":"assets/img_7fb765f9930e.png","label":"FCQFN 引线框架图 (三)"},{"src":"assets/img_033d808d99db.png","label":"QFN 3×3 16L 引线框架图 (一)"},{"src":"assets/img_304405500617.png","label":"QFN 3×3 16L 引线框架图 (二)"},{"src":"assets/img_0f10fc08687f.png","label":"QFN 3×3 16L 引线框架图 (三)"},{"src":"assets/img_702e0f0fbd7d.png","label":"QFN 9×9 88L 引线框架图"}],"title":"FCQFN / QFN 类框架图纸设计"},{"title":"BGA 3D 结构展示","gallery":[{"label":"3D 视图","src":"assets/img_fb071a8f7650.jpg"}]},{"title":"FCQFN / QFN 类封装图纸设计","gallery":[{"label":"QFN88 键合图 (BD)","src":"assets/img_5b3ba39c76f9.png"},{"label":"图纸展示","src":"assets/img_22c0b45c795b.webp"}]},{"title":"PDFN 6×5 POD 全尺寸图","gallery":[{"label":"POD 图纸","src":"assets/img_06b3324ebca8.webp"}]},{"title":"QFN 9×9-88L POD 全尺寸图","gallery":[{"label":"QFN 9×9-88L POD","src":"assets/img_663576b53a29.png"}]},{"title":"SOT-23 内箱 / 外箱包装图","gallery":[{"label":"包装图","src":"assets/img_b73db589de7d.webp"}]},{"title":"SOT-23 卷盘 / 载带图","gallery":[{"label":"卷盘载带图","src":"assets/img_8b88853fd932.webp"}]},{"title":"SOT-523 引线框架图","gallery":[{"label":"框架图","src":"assets/img_3d69ca24398d.webp"}]},{"title":"SOT-23 3D 结构图","gallery":[{"label":"结构图","src":"assets/img_fab17d8d5f85.png"}]},{"title":"QFN 封装设计辅助工具","type":"text","content":"================================================================\nQFN 封装设计辅助工具 — 功能说明\n================================================================\n\n  本工具为个人开发的 AutoCAD 辅助插件,用于 QFN 封装设计流程\n  中\"芯片 pad 导入 → 引线框管脚包装 → 键合线绘制 → CSV 反向\n  核对\"的全流程自动化。\n\n  说明:本页仅展示功能与用户操作流程,不公开核心算法、内部\n        数据结构与实现细节。\n\n  共包含 6 个命令:\n\n  1. PADIMPORT          —  从 CSV 一键导入芯片 pad\n  2. WRAPPKGPADS        —  包装引线框外围管脚\n  3. WRAPPKGPADS_EPAD   —  创建中央 EPAD 大金属块\n  4. BONDWIRE           —  按 CSV 自动绘制键合线\n  5. AUDITPAD           —  以 CSV 为准,三项反向复核\n  6. ROTATEPAD          —  批量旋转 pad 块几何朝向\n\n\n================================================================\n1. PADIMPORT  —  从 CSV 一键导入芯片 pad\n================================================================\n\n功能:\n  根据用户提供的 CSV 表,在 AutoCAD 里自动生成芯片 die 上每个\n  pad 的图形与标注。\n\n用户提供:\n  CSV 文件(含 Pad 编号、坐标、网络名等列)\n\n可调参数:\n  - 坐标单位与图纸单位\n  - die 长宽、划片道宽\n  - die 中心位置(原点 / 点选)\n  - pad 导入参考点\n  - pad 尺寸、文字高度与偏移\n\n输出效果:\n  - 每个 pad 自动生成矩形 + 网络名标注 + Pad 编号\n  - 文字方向按 pad 所在的 die 边(上下左右)自动调整\n  - 内列 pad 文字自动反向,避免与外列重叠\n  - 附带 die 外形轮廓与划片道参考线\n\n\n================================================================\n2. WRAPPKGPADS  —  包装引线框外围管脚\n================================================================\n\n功能:\n  将用户在图纸里画好的引线框管脚几何(若干条 polyline),按\n  指定起点和方向自动编号 1..N,并和 CSV 表里的引脚名对应。\n\n用户提供:\n  - 框选所有外围管脚的几何线\n  - CSV 文件(取引脚编号与引脚名)\n  - 点选起始管脚位置 + 选择编号方向(顺/逆时针)\n\n输出效果:\n  - 每个管脚自动包装成命名块,带引脚名与编号双重标注\n  - 文字位置自动伸出到 pad 外侧\n  - 自动跳过 CSV 里标记为\"不绑线\"的引脚(不占用编号)\n  - 末尾给出框选数 / CSV 行数 / 实际建块数对账\n\n\n================================================================\n3. WRAPPKGPADS_EPAD  —  创建 QFN 中央 EPAD 块\n================================================================\n\n功能:\n  QFN 封装中央那块大金属(EPAD,通常接地)需要单独包装。\n  本命令一键完成。\n\n用户提供:\n  - 框选中央 EPAD 几何\n\n输出效果:\n  - 自动算出 EPAD 几何中心\n  - 包装成独立命名块,带统一标识\n  - 创建独立图层,与其它 pad 区分\n\n\n================================================================\n4. BONDWIRE  —  按 CSV 自动绘制键合线\n================================================================\n\n功能:\n  根据 CSV 表,自动连接芯片 pad 与对应的封装管脚(或 EPAD),\n  生成可见的键合线。\n\n用户提供:\n  - CSV 文件(取 Pad 编号、引脚编号、网络名等)\n  - 框选芯片 pad 块\n  - 框选封装管脚块(含 EPAD)\n  - 可调:多线错开比例、EPAD 线长占比\n\nCSV 引脚号语义:\n  - 数字 → 连到对应的外围管脚\n  - \"epad\"(忽略大小写) → 连到中央 EPAD\n  - 空 / 异常值 → 该行不绑线\n\n输出效果:\n  - 普通管脚线 / EPAD 线 分别放在两个图层,颜色区分\n  - 同一管脚被多根线共享时(扇出 fan-out),线端自动错开,\n    视觉清晰不重叠\n  - EPAD 上的多根线自动与附近管脚线方向保持平行 + 不交叉\n  - 报告:成功画线数、缺失块、命名不一致警告\n\n\n================================================================\n5. AUDITPAD  —  以 CSV 为准三步反向复核\n================================================================\n\n功能:\n  导入、包装、绑线全部完成后,以原始 CSV 为权威,对图纸做\n  一次端到端复核,确保:\n    [1/3] 每个 die pad 的网络名与 CSV 一致\n    [2/3] 每个 die pad 的坐标与 CSV 一致(支持芯片整体旋转)\n    [3/3] 每条该有的键合线都画了、没有多余的线\n\n用户提供:\n  - CSV 文件\n  - 框选要复核的图形(回车 = 整张图)\n  - 可调:复核范围、单位、容差、芯片旋转角\n\n旋转角支持:\n  当芯片在图纸里被整体旋转过(例如逆时针 3°)时,工具会\n  自动把 CSV 期望坐标同步旋转后再比对,避免误报\"偏差\"。\n\n输出效果:\n  - 每项详细 [通过] / 问题行\n  - 主核对(必通过):坐标、块存在、线存在\n  - 副核对(警告级):CSV 与块属性的命名一致性\n  - 末尾汇总:全部通过 / 共 N 个问题需核查\n  - PIN_Number 异常的行单独统计为\"不绑线\",不计入失败\n\n\n================================================================\n6. ROTATEPAD  —  批量旋转 pad 块几何朝向\n================================================================\n\n功能:\n  导入后发现某些 pad 矩形方向不对(例如应该是竖直的画成了\n  水平),用本命令一键修正。\n\n特点:\n  - 只旋转 pad 矩形几何本身\n  - 文字标注(引脚名 / 编号)保持原方向\n  - 修改同名块时,该名所有插入位置同步更新\n\n\n================================================================\n典型工作流程\n================================================================\n\n  1. PADIMPORT          ← CSV 一键生成芯片 pad\n  2. WRAPPKGPADS        ← 包装外围管脚\n  3. WRAPPKGPADS_EPAD   ← 创建中央 EPAD\n  4. BONDWIRE           ← 自动绘制键合线(管脚 + EPAD 双图层)\n  5. AUDITPAD           ← 反向复核确认无误\n  (可选)\n  6. ROTATEPAD          ← pad 方向微调\n\n\n================================================================\n图层规划\n================================================================\n\n  芯片 pad、die 轮廓、划片道、外围管脚、中央 EPAD、普通键合\n  线、EPAD 键合线 — 各占独立图层与颜色,便于后续编辑、出图\n  与图层管理。\n\n\n================================================================\nCSV 容错说明\n================================================================\n\n  - 列名大小写、下划线、空格不敏感\n  - Excel 合并单元格场景自动识别:多个相邻 pad 共用同一管\n    脚时,CSV 里后续行的引脚编号 / 引脚名为空会自动继承\n  - 数据异常行单独标注,不中断流程\n\n\n================================================================\n适用场景\n================================================================\n\n  - QFN / DFN 类封装的键合图设计\n  - 引脚数从十几到几百均可\n  - 支持中央带 EPAD 的散热型封装\n  - 支持芯片整体旋转放置(任意角度)\n  - 支持同管脚多线扇出\n\n\n================================================================\n版权与隐私\n================================================================\n\n  本工具为个人开发,内部算法、数据结构、关键实现细节不在\n  本说明中公开。如需评估、合作或定制开发,请通过站点联系\n  方式沟通。\n"}];
+
+let currentProject = 0;
+let currentIndex = 0;
+
+function renderThumbs() {
+  const p = projects[currentProject];
+  document.getElementById('modalTitle').textContent = p.title;
+  const list = document.getElementById('thumbList');
+  const stage = document.querySelector('.stage');
+  list.innerHTML = '';
+  if (p.type === 'text') {
+    list.style.display = 'none';
+    stage.classList.add('stage-text');
+    stage.innerHTML = '<pre class="text-stage"></pre>';
+    stage.querySelector('.text-stage').textContent = p.content;
+    return;
+  }
+  list.style.display = '';
+  stage.classList.remove('stage-text');
+  stage.innerHTML = '<img alt="" id="stageImg" src=""/>';
+  p.gallery.forEach((item, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'thumbbtn' + (idx === currentIndex ? ' active' : '');
+    btn.onclick = () => { currentIndex = idx; updateStage(); renderThumbs(); };
+    btn.innerHTML = `<img src="${item.src}" alt=""><span>${item.label}</span>`;
+    list.appendChild(btn);
+  });
+  updateStage();
+}
+function updateStage() {
+  const p = projects[currentProject];
+  if (p.type === 'text') return;
+  const item = p.gallery[currentIndex];
+  const img = document.getElementById('stageImg');
+  if (img) { img.src = item.src; img.alt = item.label; }
+}
+function openProject(index) {
+  currentProject = index;
+  currentIndex = 0;
+  document.getElementById('modal').classList.add('show');
+  document.body.style.overflow = 'hidden';
+  renderThumbs();
+}
+function closeModal() {
+  document.getElementById('modal').classList.remove('show');
+  document.body.style.overflow = '';
+}
+window.addEventListener('keydown', (e) => {
+  const modal = document.getElementById('modal');
+  if (!modal.classList.contains('show')) return;
+  if (e.key === 'Escape') { closeModal(); return; }
+  if (projects[currentProject].type === 'text') return;
+  const len = projects[currentProject].gallery.length;
+  if (e.key === 'ArrowRight') { currentIndex = (currentIndex + 1) % len; updateStage(); renderThumbs(); }
+  if (e.key === 'ArrowLeft') { currentIndex = (currentIndex - 1 + len) % len; updateStage(); renderThumbs(); }
+});
+</script>
+</body>
+</html>
