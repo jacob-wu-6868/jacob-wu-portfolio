@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>jacob_wu｜半导体封装 / CAD 绘图作品集</title>
+<title>Jacob_wu｜半导体封装 / CAD 绘图作品集</title>
 <style>
 :root{
   --bg:#06101e;--bg2:#0a1830;
@@ -91,63 +91,55 @@ h1{
   font-weight:800;letter-spacing:-.8px;
   background:var(--grad-hero);
   -webkit-background-clip:text;background-clip:text;color:transparent;
-  display:inline-block;
+  width:fit-content;
   text-shadow:0 4px 22px rgba(124,183,255,.18);
 }
 .hero-sub{
   max-width:760px;color:#c1cee8;font-size:clamp(15px,1.45vw,17px);
   line-height:1.85;margin:0;font-weight:400;
 }
+.hero-action{margin-top:18px}
 .contact{display:flex;flex-wrap:wrap;gap:10px 12px;margin-top:20px}
-.contact span{
+.contact span,.contact a{
   padding:9px 14px;border-radius:999px;
   border:1px solid var(--line);
   background:rgba(255,255,255,.03);
   color:#dde7fa;font-size:13.5px;font-weight:500;letter-spacing:.2px;
-  transition:all .25s ease;
   backdrop-filter:blur(4px);
 }
-.contact span:hover{
+.contact a{text-decoration:none;transition:background .25s ease,border-color .25s ease}
+.contact a:hover{
   border-color:rgba(124,183,255,.45);
-  background:rgba(124,183,255,.10);
-  color:#fff;transform:translateY(-1px);
+  background:rgba(124,183,255,.1);
 }
 .hero-panel{
   background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015));
   border:1px solid var(--line);border-radius:22px;padding:20px 22px;
   box-shadow:0 12px 32px rgba(0,0,0,.22);backdrop-filter:blur(8px);
 }
-.hero-panel h3{
-  margin:0 0 12px;font-size:16px;font-weight:600;color:#dbe7ff;
+.hero-panel h2{
+  margin:0 0 8px;font-size:16px;font-weight:600;color:#dbe7ff;
   display:flex;align-items:center;gap:10px;
 }
-.hero-panel h3::before{
+.hero-panel h2::before{
   content:"";width:4px;height:16px;border-radius:2px;background:var(--grad-accent);
   box-shadow:0 0 12px rgba(124,183,255,.5);
 }
-.hero-panel p{margin:0;color:var(--muted);font-size:14px;line-height:1.85}
-.hero-chip{
-  margin-top:16px;display:grid;place-items:center;height:190px;border-radius:18px;
-  position:relative;overflow:hidden;
-  background:linear-gradient(135deg,rgba(13,28,54,.7),rgba(8,18,36,.85));
-  border:1px solid var(--line);
+.hero-links{display:grid;gap:2px}
+.hero-links a{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:8px 10px;border-radius:10px;color:var(--text);text-decoration:none;
 }
-.hero-chip::before{
-  content:"";position:absolute;inset:0;
-  background:
-    radial-gradient(circle at 30% 30%, rgba(124,183,255,.25), transparent 55%),
-    radial-gradient(circle at 70% 75%, rgba(117,228,217,.20), transparent 55%);
+.hero-links a:hover{background:rgba(124,183,255,.1)}
+.hero-links a::after{
+  content:"";flex:0 0 7px;height:7px;
+  border:solid var(--accent);border-width:1px 1px 0 0;transform:rotate(45deg);
 }
-.hero-chip::after{
-  content:"";position:absolute;inset:14px;border-radius:14px;
-  border:1px dashed rgba(124,183,255,.28);
-}
-.hero-chip span{
-  position:relative;z-index:1;padding:9px 16px;border-radius:999px;
-  background:rgba(8,17,31,.72);border:1px solid rgba(124,183,255,.28);
-  font-size:13.5px;color:#e6f0ff;font-weight:500;letter-spacing:.4px;
-  backdrop-filter:blur(4px);
-}
+.hero-links strong{display:block;font-size:14px;font-weight:600}
+.hero-links small{display:block;margin-top:2px;font-size:12px;line-height:1.45;color:var(--muted)}
+.hero a:focus-visible{outline:2px solid var(--accent-2);outline-offset:3px}
+#projects,.card[id]{scroll-margin-top:20px}
+.card[id]:target{border-color:var(--accent);box-shadow:var(--shadow-glow)}
 .section{
   margin-top:32px;padding:32px;border-radius:26px;
   background:linear-gradient(180deg,rgba(255,255,255,.028),rgba(255,255,255,.012));
@@ -164,7 +156,7 @@ h1{
   box-shadow:0 0 16px rgba(124,183,255,.5);
 }
 .section-note{margin:0 0 22px 19px;color:var(--muted-2);font-size:13.5px;letter-spacing:.2px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px}
 .card{
   position:relative;
   background:linear-gradient(180deg,rgba(14,26,48,.86),rgba(13,23,43,.72));
@@ -346,9 +338,8 @@ h1{
   h1{font-size:clamp(28px,8vw,38px)}
   .hero-sub{font-size:14.5px;line-height:1.78}
   .contact{gap:7px 9px;margin-top:16px}
-  .contact span{font-size:12.5px;padding:7px 11px}
+  .contact span,.contact a{font-size:12.5px;padding:7px 11px}
   .hero-panel{padding:16px 18px;border-radius:18px}
-  .hero-chip{height:160px}
   .section{padding:20px;border-radius:20px;margin-top:24px}
   .section h2{font-size:22px}
   .section h2::before{height:22px}
@@ -370,10 +361,7 @@ h1{
   .thumb-text-title{font-size:28px}
 }
 
-.hero-sub em{font-style:normal;color:#dbe7ff;font-weight:500;border-bottom:1px dashed rgba(124,183,255,.35);padding-bottom:1px}
 .hero-sub strong{font-weight:600;color:transparent;background:linear-gradient(135deg,#9ce8db,#7cb7ff);-webkit-background-clip:text;background-clip:text;letter-spacing:.2px}
-.hero-panel p em{font-style:normal;color:#dbe7ff;font-weight:500;border-bottom:1px dashed rgba(124,183,255,.32);padding-bottom:1px}
-.hero-panel p strong{font-weight:600;color:transparent;background:linear-gradient(135deg,#9ce8db,#7cb7ff);-webkit-background-clip:text;background-clip:text;letter-spacing:.2px}
 </style>
 </head>
 <body>
@@ -382,36 +370,42 @@ h1{
 <div class="hero-grid">
 <div>
 <span class="pill">半导体封装 / CAD 绘图作品集</span>
-<h1>jacob_wu</h1>
-<p class="hero-sub">3 年半导体封装设计与产品导入经验，覆盖 BGA、QFN / FCQFN、QFP、PDFN、SOT 等多类封装的 <em>Layout 绘制</em>、<em>Lead Frame 图纸</em>、<em>POD 全尺寸图</em>、<em>3D 结构表达</em>与<em>包装结构资料</em>输出；熟练使用 <strong>Cadence Allegro APD</strong> 与 <strong>AutoCAD</strong>，并自主开发 <strong>LISP 自动化插件</strong>，实现 QFN / QFP 键合图从 Pad 导入、管脚包装、键合线绘制到 CSV 反向复核的全流程自动化。当前聚焦封装设计、CAD 绘图与版图相关岗位方向，以下为部分代表作品。</p>
+<h1>Jacob_wu</h1>
+<p class="hero-sub">拥有 3 年半导体封装设计与产品导入经验，使用 <strong>Cadence Allegro APD+</strong> 和 <strong>AutoCAD</strong> 完成基板 Layout、引线框与封装图纸。自主开发 QFN / QFP 键合图 LISP 插件，支持芯片 Pad 导入、键合线绘制与 CSV 复核。</p>
+<a class="btn hero-action" href="#projects"><span>浏览全部作品</span></a>
 <div class="contact">
 <span>封装设计工程师 / 引线框设计工程师 / 基板设计工程师</span>
 <span>苏州 / 南通 / 上海</span>
-<span>17368374586</span>
-<span>wuyanglong6868@gmail.com</span>
+<a href="tel:17368374586">17368374586</a>
+<a href="mailto:wuyanglong6868@gmail.com">wuyanglong6868@gmail.com</a>
 </div>
 </div>
-<aside class="hero-panel">
-<h3>作品说明</h3>
-<p>按 <strong>5 大方向</strong> 收录 <strong>12 件代表作品</strong>：<em>BGA Layout / 3D 结构</em>、<em>QFN · FCQFN · QFP 封装与 Lead Frame</em>、<em>PDFN · QFN POD 全尺寸图</em>、<em>SOT 系列包装与载带图</em>，以及自研 <strong>AutoCAD LISP 插件</strong>。点击任一卡片即可在页面内预览图纸与说明。</p>
-<div class="hero-chip"><span>封装设计 · 图纸输出 · 结构表达</span></div>
-</aside>
+<nav class="hero-panel" aria-labelledby="work-nav-title">
+<h2 id="work-nav-title">作品导航</h2>
+<div class="hero-links">
+<a href="#substrate-layout"><span><strong>基板 Layout 与 3D 结构</strong><small>BGA / WBBGA BT · 二层与四层基板</small></span></a>
+<a href="#lead-frame"><span><strong>引线框与封装图纸</strong><small>FCQFN / QFN · 引线框阵列与单元详图</small></span></a>
+<a href="#package-outline"><span><strong>POD 全尺寸图</strong><small>PDFN 6×5 / QFN 9×9-88L</small></span></a>
+<a href="#sot-packaging"><span><strong>SOT-23 包装与载带</strong><small>内外箱、卷盘和载带尺寸图</small></span></a>
+<a href="#cad-automation"><span><strong>AutoCAD LISP 工具</strong><small>QFN / QFP 键合图绘制与 CSV 复核</small></span></a>
+</div>
+</nav>
 </div>
 </section>
-<section class="section">
+<section class="section" id="projects">
 <h2>项目展示</h2>
-<p class="section-note">点击任意项目的“查看作品”可在页面内直接预览内容。</p>
+<p class="section-note">共 12 件作品，可在页面内查看图纸、3D 视图和工具说明。</p>
 <div class="grid">
 <article class="card">
 <div class="thumb-wrap"><img alt="BGA 基板 Layout 设计展示" class="thumb" src="assets/img_24e22c2d58eb.png"/></div>
 <div class="card-body">
 <h3>BGA 基板 Layout 设计展示</h3>
-<p>Cadence Allegro Package Designer 中的 BGA 基板布线与球阵列布局展示，</p>
+<p>展示 BGA 基板布线与焊球阵列布局，图集包含表层、信号层、电源层和接地层视图。</p>
 <div class="tags"><span class="tag">BGA</span><span class="tag">Cadence APD+</span><span class="tag">Layout</span><span class="tag">封装设计</span></div>
 <button class="btn" onclick="openProject(0)">查看作品</button>
 </div>
 </article>
-<article class="card">
+<article class="card" id="substrate-layout">
 <div class="thumb-wrap"><img alt="WBBGA BT 二层基板的芯片与键合线 3D 斜视图" class="thumb thumb-contain" src="assets/wbbga-bt-2layer-bonding-3d.webp"/></div>
 <div class="card-body">
 <h3>WBBGA BT 基板 Layout 设计展示</h3>
@@ -420,7 +414,7 @@ h1{
 <button class="btn" onclick="openProject(11)">查看作品</button>
 </div>
 </article>
-<article class="card">
+<article class="card" id="lead-frame">
 <div class="thumb-wrap"><img alt="FCQFN / QFN 类框架图纸设计" class="thumb" src="assets/img_34a8b0cee21e.png"/></div>
 <div class="card-body">
 <h3>FCQFN / QFN 类框架图纸设计</h3>
@@ -447,7 +441,7 @@ h1{
 <button class="btn" onclick="openProject(3)">查看作品</button>
 </div>
 </article>
-<article class="card">
+<article class="card" id="package-outline">
 <div class="thumb-wrap"><img alt="PDFN 6×5 POD 全尺寸图" class="thumb" src="assets/img_27c312a55995.webp"/></div>
 <div class="card-body">
 <h3>PDFN 6×5 POD 全尺寸图</h3>
@@ -465,7 +459,7 @@ h1{
 <button class="btn" onclick="openProject(5)">查看作品</button>
 </div>
 </article>
-<article class="card">
+<article class="card" id="sot-packaging">
 <div class="thumb-wrap"><img alt="SOT-23 内箱 / 外箱包装图" class="thumb" src="assets/img_f445f8ccb4a6.webp"/></div>
 <div class="card-body">
 <h3>SOT-23 内箱 / 外箱包装图</h3>
@@ -501,7 +495,7 @@ h1{
 <button class="btn" onclick="openProject(9)">查看作品</button>
 </div>
 </article>
-<article class="card">
+<article class="card" id="cad-automation">
 <div class="thumb-wrap"><div class="thumb thumb-text"><span class="thumb-text-title">QFN&amp;QFP 工具</span><span class="thumb-text-sub">AutoCAD · LISP</span></div></div>
 <div class="card-body">
 <h3>QFN&amp;QFP 封装设计辅助工具</h3>
