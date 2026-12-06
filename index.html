@@ -229,13 +229,15 @@ h1{
 }
 .modal{
   position:fixed;inset:0;display:none;z-index:30;
-  align-items:center;justify-content:center;padding:20px;
+  align-items:center;justify-content:center;padding:clamp(10px,2vw,20px);
 }
 .modal.show{display:flex;animation:fadeIn .25s ease}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 .backdrop{position:absolute;inset:0;background:rgba(3,8,16,.78);backdrop-filter:blur(8px)}
 .dialog{
-  position:relative;width:min(1180px,100%);max-height:90vh;overflow:hidden;border-radius:24px;
+  position:relative;display:flex;flex-direction:column;width:min(1180px,100%);overflow:hidden;border-radius:24px;
+  max-height:calc(100vh - 2 * clamp(10px,2vw,20px));
+  max-height:calc(100dvh - 2 * clamp(10px,2vw,20px));
   background:linear-gradient(180deg,rgba(11,23,44,.96),rgba(8,18,36,.94));
   border:1px solid rgba(149,183,239,.22);
   box-shadow:0 30px 70px rgba(0,0,0,.6);
@@ -244,39 +246,53 @@ h1{
 }
 @keyframes popIn{from{transform:scale(.96);opacity:0}to{transform:scale(1);opacity:1}}
 .dialog-head{
-  display:flex;align-items:center;justify-content:space-between;gap:16px;
-  padding:18px 22px;border-bottom:1px solid rgba(149,183,239,.14);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none;
+  padding:14px 22px;border-bottom:1px solid rgba(149,183,239,.14);
   background:linear-gradient(180deg,rgba(124,183,255,.05),transparent);
 }
 .dialog-head h3{
-  margin:0;font-size:20px;font-weight:600;color:#f1f6ff;letter-spacing:.2px;
-  display:flex;align-items:center;gap:12px;
+  margin:0;min-width:0;font-size:20px;line-height:1.35;font-weight:600;color:#f1f6ff;overflow-wrap:anywhere;
+  display:flex;align-items:center;gap:10px;
 }
 .dialog-head h3::before{
-  content:"";width:4px;height:20px;border-radius:2px;background:var(--grad-accent);
+  content:"";flex:0 0 4px;height:20px;border-radius:2px;background:var(--grad-accent);
   box-shadow:0 0 12px rgba(124,183,255,.5);
 }
 .close{
   appearance:none;border:1px solid rgba(149,183,239,.2);
   background:rgba(255,255,255,.04);color:#fff;
-  width:42px;height:42px;border-radius:12px;font-size:22px;
+  flex:0 0 44px;width:44px;height:44px;border-radius:12px;font-size:22px;
   cursor:pointer;transition:all .25s;
 }
 .close:hover{background:rgba(255,90,90,.18);border-color:rgba(255,90,90,.42);transform:rotate(90deg)}
-.dialog-body{padding:22px;overflow:auto;max-height:calc(90vh - 82px)}
-.viewer{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:18px}
+.dialog-body{min-height:0;padding:20px;overflow:auto;overscroll-behavior:contain}
+.viewer{display:grid;grid-template-columns:minmax(0,1fr) minmax(205px,230px);gap:16px}
+.viewer.viewer-text{grid-template-columns:minmax(0,1fr)}
+.gallery-main{min-width:0}
+.gallery-controls{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px}
+.gallery-pages{display:flex;align-items:center;gap:8px}
+.gallery-controls[hidden],.gallery-pages[hidden],.side[hidden]{display:none}
+.gallery-pages button,.image-original{
+  min-height:44px;display:inline-flex;align-items:center;justify-content:center;
+  padding:0 12px;border:1px solid var(--line);border-radius:10px;
+  background:rgba(255,255,255,.04);color:var(--text);text-decoration:none;font:inherit;font-size:13px;
+}
+.gallery-pages button{min-width:44px;cursor:pointer;font-size:24px}
+.gallery-pages button:hover,.image-original:hover{background:rgba(124,183,255,.12)}
+.image-position{min-width:44px;text-align:center;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.modal :is(button,a):focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
 .stage{
   border:1px solid rgba(149,183,239,.16);border-radius:18px;
   background:linear-gradient(180deg,#06101e,#08131f);
-  padding:16px;min-height:440px;display:grid;place-items:center;
+  padding:14px;min-height:clamp(190px,45vh,410px);display:grid;place-items:center;
 }
 .stage img{
-  max-width:100%;max-height:70vh;border-radius:12px;
+  display:block;max-width:100%;max-height:63vh;max-height:63dvh;object-fit:contain;border-radius:12px;
   box-shadow:0 14px 30px rgba(0,0,0,.45);
 }
-.side{display:flex;flex-direction:column;gap:10px;max-height:70vh;overflow-y:auto;padding-right:4px}
+.side{display:flex;flex-direction:column;gap:8px;min-width:0;max-height:70vh;max-height:70dvh;overflow:auto;padding:3px 5px 3px 3px}
 .thumbbtn{
-  display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;
+  display:flex;align-items:center;gap:8px;flex:none;padding:8px;border-radius:12px;
   border:1px solid rgba(149,183,239,.12);background:rgba(255,255,255,.025);
   color:#eaf2ff;cursor:pointer;text-align:left;transition:all .25s;
 }
@@ -286,8 +302,8 @@ h1{
   border-color:rgba(124,183,255,.4);
   box-shadow:inset 0 0 0 1px rgba(124,183,255,.2);
 }
-.thumbbtn img{width:64px;height:52px;object-fit:cover;border-radius:8px;background:#08111d}
-.thumbbtn span{font-size:13px;line-height:1.4;color:#dce7ff;font-weight:500}
+.thumbbtn img{flex:0 0 58px;width:58px;height:45px;object-fit:cover;border-radius:8px;background:#08111d}
+.thumbbtn span{min-width:0;font-size:13px;line-height:1.4;color:#dce7ff;font-weight:500;overflow-wrap:anywhere}
 .thumb-text{
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
   height:100%;min-height:245px;border-radius:14px;
@@ -308,12 +324,12 @@ h1{
   position:relative;z-index:1;
 }
 .thumb-text-sub{font-size:12.5px;color:var(--muted);letter-spacing:1.5px;font-weight:500;position:relative;z-index:1}
-.stage.stage-text{align-items:flex-start;justify-content:flex-start;padding:0;background:transparent;border:none}
+.stage.stage-text{min-height:0;align-items:flex-start;justify-content:flex-start;padding:0;background:transparent;border:none}
 .text-stage{
   white-space:pre-wrap;word-break:break-word;
   font-family:"JetBrains Mono","Consolas","Microsoft YaHei UI",monospace;
   font-size:13px;line-height:1.78;color:#dfe6f5;
-  padding:24px 28px;width:100%;max-height:72vh;overflow-y:auto;
+  padding:24px 28px;width:100%;
   background:linear-gradient(180deg,rgba(7,17,31,.72),rgba(7,17,31,.55));
   border:1px solid var(--line);border-radius:14px;margin:0;box-sizing:border-box;
 }
@@ -325,10 +341,11 @@ h1{
   .hero{padding:30px 26px 26px}
   .hero-grid{grid-template-columns:1fr;gap:18px}
   .hero-panel{justify-self:stretch;width:100%}
-  .viewer{grid-template-columns:1fr}
-  .side{flex-direction:row;flex-wrap:wrap;max-height:none;overflow:visible}
-  .side .thumbbtn{flex:1 1 calc(50% - 10px);min-width:140px}
-  .stage{min-height:320px}
+  .viewer{grid-template-columns:minmax(0,1fr);gap:12px}
+  .side{flex-direction:row;max-height:none;overflow-x:auto;overflow-y:hidden;padding:3px 3px 8px}
+  .side .thumbbtn{flex:0 0 180px}
+  .stage{min-height:0}
+  .stage img{max-height:55vh;max-height:55dvh}
   .section{padding:24px;border-radius:22px}
   .section h2{font-size:24px}
 }
@@ -352,16 +369,23 @@ h1{
   .card p{font-size:13px;line-height:1.75;min-height:auto}
   .btn{padding:10px 18px;font-size:13px}
   .dialog{border-radius:20px}
-  .dialog-head{padding:14px 16px}
-  .dialog-head h3{font-size:17px}
-  .dialog-body{padding:14px;max-height:calc(90vh - 70px)}
-  .stage{min-height:240px;padding:10px}
-  .side .thumbbtn{flex:1 1 100%}
+  .btn,.hero-links a{min-height:44px}
+  .dialog-head{padding:8px 12px}
+  .dialog-head h3{font-size:16px}
+  .dialog-body{padding:12px}
+  .stage{padding:8px;border-radius:12px}
+  .stage img{max-height:52vh;max-height:52dvh;border-radius:8px}
+  .side .thumbbtn{flex-basis:164px}
+  .thumbbtn span{font-size:12px}
   .text-stage{font-size:12px;padding:16px 18px;line-height:1.7}
   .thumb-text-title{font-size:28px}
 }
 
 .hero-sub strong{font-weight:600;color:transparent;background:linear-gradient(135deg,#9ce8db,#7cb7ff);-webkit-background-clip:text;background-clip:text;letter-spacing:.2px}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .modal.show,.dialog{animation:none}
+}
 </style>
 </head>
 <body>
@@ -397,7 +421,7 @@ h1{
 <p class="section-note">共 12 件作品，可在页面内查看图纸、3D 视图和工具说明。</p>
 <div class="grid">
 <article class="card">
-<div class="thumb-wrap"><img alt="BGA 基板 Layout 设计展示" class="thumb" src="assets/img_24e22c2d58eb.png"/></div>
+<div class="thumb-wrap"><img alt="BGA 基板 Layout 设计展示" class="thumb" src="assets/img_24e22c2d58eb.png" decoding="async"/></div>
 <div class="card-body">
 <h3>BGA 基板 Layout 设计展示</h3>
 <p>展示 BGA 基板布线与焊球阵列布局，图集包含表层、信号层、电源层和接地层视图。</p>
@@ -406,7 +430,7 @@ h1{
 </div>
 </article>
 <article class="card" id="substrate-layout">
-<div class="thumb-wrap"><img alt="WBBGA BT 二层基板的芯片与键合线 3D 斜视图" class="thumb thumb-contain" src="assets/wbbga-bt-2layer-bonding-3d.webp"/></div>
+<div class="thumb-wrap"><img alt="WBBGA BT 二层基板的芯片与键合线 3D 斜视图" class="thumb thumb-contain" src="assets/wbbga-bt-2layer-bonding-3d.webp" decoding="async"/></div>
 <div class="card-body">
 <h3>WBBGA BT 基板 Layout 设计展示</h3>
 <p>展示 WBBGA BT 二层与四层基板设计。3D 斜视图和俯视图呈现芯片四周的键合线、基板焊盘与走线。Allegro Layout 截图展示二层基板的顶底层布线、过孔与焊球分布，以及四层基板的接地层与电源层。</p>
@@ -415,7 +439,7 @@ h1{
 </div>
 </article>
 <article class="card" id="lead-frame">
-<div class="thumb-wrap"><img alt="FCQFN / QFN 类框架图纸设计" class="thumb" src="assets/img_34a8b0cee21e.png"/></div>
+<div class="thumb-wrap"><img alt="FCQFN / QFN 类框架图纸设计" class="thumb" src="assets/img_34a8b0cee21e.png" decoding="async"/></div>
 <div class="card-body">
 <h3>FCQFN / QFN 类框架图纸设计</h3>
 <p>FCQFN 与 QFN 系列引线框架二维图纸展示，包含阵列、单 unit 详图与尺寸链，体现 Lead Frame 绘制规范与排版处理能力。</p>
@@ -424,7 +448,7 @@ h1{
 </div>
 </article>
 <article class="card">
-<div class="thumb-wrap"><img alt="BGA 3D 结构展示" class="thumb" src="assets/img_fb071a8f7650.jpg"/></div>
+<div class="thumb-wrap"><img alt="BGA 3D 结构展示" class="thumb" src="assets/img_fb071a8f7650.jpg" decoding="async" loading="lazy"/></div>
 <div class="card-body">
 <h3>BGA 3D 结构展示</h3>
 <p>BGA 封装 3D 视图展示，体现封装结构、球阵列分布与空间形态理解，可用于辅助说明设计结果。</p>
@@ -433,7 +457,7 @@ h1{
 </div>
 </article>
 <article class="card">
-<div class="thumb-wrap"><img alt="FCQFN / QFN 类封装图纸设计" class="thumb" src="assets/img_5b3ba39c76f9.png"/></div>
+<div class="thumb-wrap"><img alt="FCQFN / QFN 类封装图纸设计" class="thumb" src="assets/img_5b3ba39c76f9.png" decoding="async" loading="lazy"/></div>
 <div class="card-body">
 <h3>FCQFN / QFN / QFP 类封装图纸设计</h3>
 <p>FCQFN / QFN / QFP 系列封装的引脚阵列、键合线、焊盘与内部结构图纸展示，体现尺寸标注、键合关系与图纸表达处理能力。</p>
@@ -442,7 +466,7 @@ h1{
 </div>
 </article>
 <article class="card" id="package-outline">
-<div class="thumb-wrap"><img alt="PDFN 6×5 POD 全尺寸图" class="thumb" src="assets/img_27c312a55995.webp"/></div>
+<div class="thumb-wrap"><img alt="PDFN 6×5 POD 全尺寸图" class="thumb" src="assets/img_27c312a55995.webp" decoding="async" loading="lazy"/></div>
 <div class="card-body">
 <h3>PDFN 6×5 POD 全尺寸图</h3>
 <p>PDFN 封装 POD 全尺寸图与细节放大图，体现结构尺寸表达、半蚀刻区域标注与细节说明能力。</p>
@@ -451,7 +475,7 @@ h1{
 </div>
 </article>
 <article class="card">
-<div class="thumb-wrap"><img alt="QFN 9×9-88L POD 全尺寸图" class="thumb" src="assets/img_663576b53a29.png"/></div>
+<div class="thumb-wrap"><img alt="QFN 9×9-88L POD 全尺寸图" class="thumb" src="assets/img_663576b53a29.png" decoding="async" loading="lazy"/></div>
 <div class="card-body">
 <h3>QFN 9×9-88L POD 全尺寸图</h3>
 <p>QFN 9×9-88L 封装 POD 全尺寸图，体现引脚阵列、中央 EPAD 及尺寸链标注的整体结构表达能力。</p>
@@ -460,7 +484,7 @@ h1{
 </div>
 </article>
 <article class="card" id="sot-packaging">
-<div class="thumb-wrap"><img alt="SOT-23 内箱 / 外箱包装图" class="thumb" src="assets/img_f445f8ccb4a6.webp"/></div>
+<div class="thumb-wrap"><img alt="SOT-23 内箱 / 外箱包装图" class="thumb" src="assets/img_f445f8ccb4a6.webp" decoding="async" loading="lazy"/></div>
 <div class="card-body">
 <h3>SOT-23 内箱 / 外箱包装图</h3>
 <p>SOT-23 中性内箱与外箱包装展开图、三维示意图及尺寸表，展示包装结构设计与资料输出能力。</p>
@@ -469,7 +493,7 @@ h1{
 </div>
 </article>
 <article class="card">
-<div class="thumb-wrap"><img alt="SOT-23 卷盘 / 载带图" class="thumb" src="assets/img_a066811bdcff.webp"/></div>
+<div class="thumb-wrap"><img alt="SOT-23 卷盘 / 载带图" class="thumb" src="assets/img_a066811bdcff.webp" decoding="async" loading="lazy"/></div>
 <div class="card-body">
 <h3>SOT-23 卷盘 / 载带图</h3>
 <p>SOT-23 载带、引导带、尾带及卷盘尺寸图展示，体现包装规范图纸整理与表达能力。</p>
@@ -478,7 +502,7 @@ h1{
 </div>
 </article>
 <article class="card">
-<div class="thumb-wrap"><img alt="SOT-523 引线框架图" class="thumb" src="assets/img_02ccb47a83c0.webp"/></div>
+<div class="thumb-wrap"><img alt="SOT-523 引线框架图" class="thumb" src="assets/img_02ccb47a83c0.webp" decoding="async" loading="lazy"/></div>
 <div class="card-body">
 <h3>SOT-523 引线框架图</h3>
 <p>SOT-523 引线框架二维图纸展示，包含阵列、尺寸链与细节放大说明，体现框架图绘制与图纸规范处理能力。</p>
@@ -487,7 +511,7 @@ h1{
 </div>
 </article>
 <article class="card">
-<div class="thumb-wrap"><img alt="SOT-23 3D 结构图" class="thumb" src="assets/img_fab17d8d5f85.png"/></div>
+<div class="thumb-wrap"><img alt="SOT-23 3D 结构图" class="thumb" src="assets/img_fab17d8d5f85.png" decoding="async" loading="lazy"/></div>
 <div class="card-body">
 <h3>SOT-23 3D 结构图</h3>
 <p>展示器件剖视、俯视与多角度结构图，可体现对封装内部结构、键合线、芯片位置等内容的理解与表达。</p>
@@ -512,15 +536,25 @@ h1{
 </div>
 <div class="modal" id="modal">
 <div class="backdrop" onclick="closeModal()"></div>
-<div class="dialog">
+<div class="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
 <div class="dialog-head">
 <h3 id="modalTitle"></h3>
-<button class="close" onclick="closeModal()">×</button>
+<button class="close" type="button" aria-label="关闭作品" onclick="closeModal()">×</button>
 </div>
 <div class="dialog-body">
 <div class="viewer">
-<div class="stage"><img alt="" id="stageImg" src=""/></div>
-<div class="side" id="thumbList"></div>
+<div class="gallery-main">
+<div class="stage"></div>
+<div class="gallery-controls" id="galleryControls" hidden>
+<div class="gallery-pages" id="galleryPages">
+<button type="button" aria-label="上一张" onclick="moveImage(-1)">‹</button>
+<span class="image-position" id="imagePosition" aria-live="polite"></span>
+<button type="button" aria-label="下一张" onclick="moveImage(1)">›</button>
+</div>
+<a class="image-original" id="originalImage" target="_blank" rel="noopener">查看原图</a>
+</div>
+</div>
+<div class="side" id="thumbList" role="group" aria-label="图片缩略图"></div>
 </div>
 </div>
 </div>
@@ -554,58 +588,115 @@ const projects = [{"title":"BGA 基板 Layout 设计展示","gallery":[{"label":
 
 let currentProject = 0;
 let currentIndex = 0;
+let projectTrigger;
 
-function renderThumbs() {
-  const p = projects[currentProject];
-  document.getElementById('modalTitle').textContent = p.title;
-  const list = document.getElementById('thumbList');
-  const stage = document.querySelector('.stage');
-  list.innerHTML = '';
-  if (p.type === 'text') {
-    list.style.display = 'none';
-    stage.classList.add('stage-text');
-    stage.innerHTML = '<pre class="text-stage"></pre>';
-    stage.querySelector('.text-stage').textContent = p.content;
+const modal = document.getElementById('modal');
+const viewer = modal.querySelector('.viewer');
+const stage = modal.querySelector('.stage');
+const thumbList = document.getElementById('thumbList');
+
+function renderProject() {
+  const project = projects[currentProject];
+  const isText = project.type === 'text';
+
+  document.getElementById('modalTitle').textContent = project.title;
+  document.getElementById('galleryControls').hidden = isText;
+  viewer.classList.toggle('viewer-text', isText);
+  thumbList.hidden = isText;
+  thumbList.replaceChildren();
+  stage.classList.toggle('stage-text', isText);
+
+  if (isText) {
+    const content = document.createElement('pre');
+    content.className = 'text-stage';
+    content.textContent = project.content;
+    stage.replaceChildren(content);
     return;
   }
-  list.style.display = '';
-  stage.classList.remove('stage-text');
-  stage.innerHTML = '<img alt="" id="stageImg" src=""/>';
-  p.gallery.forEach((item, idx) => {
-    const btn = document.createElement('button');
-    btn.className = 'thumbbtn' + (idx === currentIndex ? ' active' : '');
-    btn.onclick = () => { currentIndex = idx; updateStage(); renderThumbs(); };
-    btn.innerHTML = `<img src="${item.src}" alt=""><span>${item.label}</span>`;
-    list.appendChild(btn);
+
+  const image = document.createElement('img');
+  image.id = 'stageImg';
+  stage.replaceChildren(image);
+  document.getElementById('galleryPages').hidden = project.gallery.length < 2;
+
+  project.gallery.forEach((item, index) => {
+    const thumb = document.createElement('button');
+    const preview = document.createElement('img');
+    const label = document.createElement('span');
+
+    thumb.type = 'button';
+    thumb.className = 'thumbbtn';
+    thumb.addEventListener('click', () => selectImage(index));
+    preview.src = item.src;
+    preview.alt = '';
+    preview.loading = 'lazy';
+    label.textContent = item.label;
+    thumb.append(preview, label);
+    thumbList.appendChild(thumb);
   });
-  updateStage();
+
+  thumbList.scrollTo(0, 0);
+  selectImage(0);
 }
-function updateStage() {
-  const p = projects[currentProject];
-  if (p.type === 'text') return;
-  const item = p.gallery[currentIndex];
-  const img = document.getElementById('stageImg');
-  if (img) { img.src = item.src; img.alt = item.label; }
+
+function selectImage(index) {
+  currentIndex = index;
+  const gallery = projects[currentProject].gallery;
+  const item = gallery[index];
+  const image = document.getElementById('stageImg');
+  image.src = item.src;
+  image.alt = item.label;
+  document.getElementById('originalImage').href = item.src;
+  document.getElementById('imagePosition').textContent = (index + 1) + ' / ' + gallery.length;
+
+  Array.from(thumbList.children).forEach((thumb, position) => {
+    const selected = position === index;
+    thumb.classList.toggle('active', selected);
+    thumb.setAttribute('aria-current', selected ? 'true' : 'false');
+  });
+  const thumb = thumbList.children[index].getBoundingClientRect();
+  const rail = thumbList.getBoundingClientRect();
+  thumbList.scrollBy({
+    left: Math.min(0, thumb.left - rail.left) + Math.max(0, thumb.right - rail.right),
+    top: Math.min(0, thumb.top - rail.top) + Math.max(0, thumb.bottom - rail.bottom)
+  });
 }
+
+function moveImage(offset) {
+  const gallery = projects[currentProject].gallery;
+  selectImage((currentIndex + offset + gallery.length) % gallery.length);
+}
+
 function openProject(index) {
   currentProject = index;
-  currentIndex = 0;
-  document.getElementById('modal').classList.add('show');
+  projectTrigger = document.activeElement;
+  document.querySelector('.wrap').inert = true;
+  modal.classList.add('show');
   document.body.style.overflow = 'hidden';
-  renderThumbs();
+  renderProject();
+  modal.querySelector('.dialog-body').scrollTop = 0;
+  modal.querySelector('.close').focus({preventScroll: true});
 }
+
 function closeModal() {
-  document.getElementById('modal').classList.remove('show');
+  modal.classList.remove('show');
   document.body.style.overflow = '';
+  document.querySelector('.wrap').inert = false;
+  projectTrigger?.focus({preventScroll: true});
 }
-window.addEventListener('keydown', (e) => {
-  const modal = document.getElementById('modal');
+
+window.addEventListener('keydown', (event) => {
   if (!modal.classList.contains('show')) return;
-  if (e.key === 'Escape') { closeModal(); return; }
+  if (event.key === 'Escape') {
+    closeModal();
+    return;
+  }
   if (projects[currentProject].type === 'text') return;
-  const len = projects[currentProject].gallery.length;
-  if (e.key === 'ArrowRight') { currentIndex = (currentIndex + 1) % len; updateStage(); renderThumbs(); }
-  if (e.key === 'ArrowLeft') { currentIndex = (currentIndex - 1 + len) % len; updateStage(); renderThumbs(); }
+
+  if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+    event.preventDefault();
+    moveImage(event.key === 'ArrowRight' ? 1 : -1);
+  }
 });
 </script>
 </body>
